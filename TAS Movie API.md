@@ -48,6 +48,7 @@ NOTE: If the `pre_update` flag is set for a method, it will run for that frame i
   - The unique identifier object that was returned from `register`
 
 ## Key
+Used for manipulating the keyboard
 
 ### `hold(key)`
 Holds a key down
@@ -69,6 +70,7 @@ Releases a key
 Clears all keys that are currently held down
 
 ## Mouse
+Used for manipulating the mouse
 
 ### `left(hold)`
 Holds the left mouse button
@@ -108,6 +110,7 @@ Moves the mouse to a position relative to the current position
   - The y offset to move to
 
 ## Controller
+Used for manipulating the controller
 
 ### `hold(button)`
 Holds a controller button down
@@ -131,3 +134,6 @@ Sets the value of an axis
   - The axis name in string to set the value of
 - value
   - The value to set the axis to
+
+## Env
+Game environment, used for changing the game environment
