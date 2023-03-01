@@ -29,13 +29,13 @@ Registers a method to concurrently run along with the main script coroutine
   - Default argument to pass to the method
   - Overload so you don't have to put anything in if no arguments are present
   - If you don't match the number of arguments as same as the function signature, it will throw an exception on most occasions
----
-- Return
+- **Return**
   - A unique identifier object to distinguish a registered concurrent method
 
 ### `unregister(register_uid)`
-- Unregisters a concurrently running method
-- NOTE: If the `pre_update` flag is set for a method, it will run for that frame if you try unregistering from the main coroutine
+Unregisters a concurrently running method\
+
+NOTE: If the `pre_update` flag is set for a method, it will run for that frame if you try unregistering from the main coroutine
 
 ---
 
