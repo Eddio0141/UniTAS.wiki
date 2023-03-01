@@ -106,3 +106,28 @@ Moves the mouse to a position relative to the current position
   - The x offset to move to
 - y
   - The y offset to move to
+
+## Controller
+
+### `hold(button)`
+Holds a controller button down
+
+- button
+  - The button name in string to be held down
+
+### `release(button)`
+Releases a controller button
+
+- button
+  - The button name in string to be released
+
+### `clear_buttons()`
+Clears all buttons that are currently held down
+
+### `axis(axis, value)`
+Sets the value of an axis
+
+- axis
+  - The axis name in string to set the value of
+- value
+  - The value to set the axis to
