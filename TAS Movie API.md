@@ -67,3 +67,42 @@ Releases a key
 
 ### `clear()`
 Clears all keys that are currently held down
+
+## Mouse
+
+### `left(hold)`
+Holds the left mouse button
+
+- hold - **DEFAULT = true**
+  - Boolean on whether to click or not
+  - If false, it will release the button
+
+### `right(hold)`
+Holds the right mouse button
+
+- hold - **DEFAULT = true**
+  - Boolean on whether to click or not
+  - If false, it will release the button
+
+### `middle(hold)`
+Holds the middle mouse button
+
+- hold - **DEFAULT = true**
+  - Boolean on whether to click or not
+  - If false, it will release the button
+
+### `move(x, y)`
+Moves the mouse to a position
+
+- x
+  - The x position to move to
+- y
+  - The y position to move to
+
+### `move_rel(x, y)`
+Moves the mouse to a position relative to the current position
+
+- x
+  - The x offset to move to
+- y
+  - The y offset to move to
