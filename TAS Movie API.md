@@ -63,6 +63,11 @@ This will also run the method for the current frame if the `post_update` flag is
 - **Return**
   - A unique identifier object to distinguish a registered concurrent method
 
+### `register_once(method, post_update, arg0, arg1, arg2, ...) -> register_uid`
+Registers a method to concurrently run along with the main script coroutine, but will only run once
+
+Rest is the same as [`register()`](#registermethod-post_update-arg0-arg1-arg2----register_uid)
+
 ### `unregister(register_uid)`
 Unregisters a concurrently running method\
 
