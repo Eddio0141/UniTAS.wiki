@@ -37,7 +37,5 @@ Unregisters a concurrently running method\
 
 NOTE: If the `pre_update` flag is set for a method, it will run for that frame if you try unregistering from the main coroutine
 
----
-
 - register_uid
   - The unique identifier object that was returned from `register`
