@@ -1,4 +1,17 @@
+API for the extra methods availiable in the TAS movie scripts
+
+# Invoking
+If the method is contained in a category, the method exists in that namespace
+
+## Example
+- Category is in `concurrent` and the method you want is `register`
+  - You invoke it by doing `concurrent.register`
+  - You can also do `concurrent:register` as lua allows that
+
+
 # Aliases
+All aliases to something, usually alias method for another method
+
 - `coroutine.yield()`
   - `adv()`
 
