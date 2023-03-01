@@ -137,3 +137,13 @@ Sets the value of an axis
 
 ## Env
 Game environment, used for changing the game environment
+
+### `fps`
+The current FPS of the game, you can read / write to this
+
+NOTE: Setting this will apply the change on the next frame (so after the adv call on the main coroutine)
+
+### `frametime`
+The current frametime of the game, you can read / write to this
+
+NOTE: Setting this will apply the change on the next frame (so after the adv call on the main coroutine)
