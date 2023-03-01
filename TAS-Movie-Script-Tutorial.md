@@ -27,7 +27,7 @@ MOVIE_CONFIG = {
 
 This is the configuration for the movie, and it's required to be defined before the first `adv` call
 
-You can check out what's possible to configure in the [TAS Movie API](TAS%20Movie%20API.md#movie-config) page
+You can check out what's possible to configure in the [TAS Movie API](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#movie-config) page
 
 ---
 
@@ -54,7 +54,7 @@ adv()
 
 The first frame is ran **BEFORE** the `adv()` call, and the second frame is ran **AFTER** the `adv()` call, in total, the script will run for 2 frames
 
-If you want to check out what other methods are available, you can check out the [TAS Movie API](TAS%20Movie%20API.md#invoking) page
+If you want to check out what other methods are available, you can check out the [TAS Movie API](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#invoking) page
 
 # A TAS with concurrent method
 Now let's make a TAS that will hold space if the fps goes below 30, and release space if the fps goes above 30
