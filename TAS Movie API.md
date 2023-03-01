@@ -4,6 +4,7 @@ API for the extra functionality availiable in the TAS movie scripts
 - All movie config options are in the `MOVIE_CONFIG` table
 - Accessed like so `MOVIE_CONFIG.fps`
 - All options **MUST** be defined in the first frame of the movie (so before the first `adv` call)
+- Make sure if the `is_global_scope` option is enabled, the options are defined in the global scope and not in the main script coroutine
 
 ### `fps`
 The FPS of the movie, this is used to calculate the frametime
