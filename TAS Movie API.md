@@ -10,22 +10,29 @@ If the method is contained in a category, the method exists in that namespace
 
 
 # Aliases
-All aliases to something, usually alias method for another method
+All aliases to something, usually alias method for another method, or provides convenience
 
-- `coroutine.yield()`
-  - `adv()`
+### `adv(count)`
+Alias for `coroutine.yield()`
+
+- count - **OPTIONAL**
+  - The number of times to yield (or advance the frame in the movie)
+  - If passing nothing or nil, it will yield once
+  - It WILL fail with an error if you pass any type other than a number or nil
 
 # Extra methods
+
 ## Concurrent
 Contains methods used to register / unregister a concurrent method
 
-### `register(method, pre_update, arg0, arg1, arg2, ...) -> register_uid`
+### `register(method, post_update, arg0, arg1, arg2, ...) -> register_uid`
 Registers a method to concurrently run along with the main script coroutine
 - method
   - The method to be ran
-- pre_update
+- post_update - **DEFAULT = false**
   - Boolean on running before the execution of the main script coroutine, or after
-- arg0 - **OVERLOAD**
+  - By default, its false so it will run **before** the main script coroutine
+- arg0 - **OPTIONAL**
   - Default argument to pass to the method
   - Overload so you don't have to put anything in if no arguments are present
   - If you don't match the number of arguments as same as the function signature, it will throw an exception on most occasions
@@ -39,3 +46,20 @@ NOTE: If the `pre_update` flag is set for a method, it will run for that frame i
 
 - register_uid
   - The unique identifier object that was returned from `register`
+
+## Key
+
+### `hold(key)`
+Holds a key down
+
+- key
+  - The key to hold down
+  - A string of the key name which is the enum from [here](https://docs.unity3d.com/ScriptReference/KeyCode.html)
+
+
+### `release(key)`
+Releases a key
+
+- key
+  - The key to release
+  - A string of the key name which is the enum from [here](https://docs.unity3d.com/ScriptReference/KeyCode.html)
