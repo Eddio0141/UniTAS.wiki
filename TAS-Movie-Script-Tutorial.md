@@ -126,6 +126,8 @@ Here we're frame advancing 30 frames, and setting the fps to 10, and frame advan
 
 This makes it so the concurrent method will hold space at the second `adv()` call
 
+A concurrent method will run indefinitely every `env()`, unless manually stopped or the script is stopped
+
 ---
 
 Purpose of the concurrent method is to automate inputs in the background of the TAS
@@ -152,4 +154,46 @@ concurrent_method()
 Unlike the default behavior, registering a method with the second argument being `true` will not immidiately run it on that line
 
 # Advanced stuff
-// TODO write about the scope of the program and how to disable it
+The main script is a coroutine in disguise, where the `adv()` call is the `coroutine.yield()` call, and normally you can't yield if its not in a coroutine
+
+However the main script is secretly wrapped in a method as a coroutine like this
+
+```lua
+-- main script
+key.hold("Space")
+adv()
+key.release("Space")
+adv()
+```
+
+Into this
+
+```lua
+return function()
+    -- main script
+    key.hold("Space")
+    adv()
+    key.release("Space")
+    adv()
+end
+```
+
+You can change this behavior by setting `MOVIE_CONFIG.is_global_script` to `true`
+
+```lua
+MOVIE_CONFIG = {
+    is_global_script = true
+}
+```
+
+This will make the main script not wrapped in a coroutine, and you must instead return a function that will be ran as the main script like this
+
+```lua
+return function()
+    -- main script
+    key.hold("Space")
+    adv()
+    key.release("Space")
+    adv()
+end
+```
