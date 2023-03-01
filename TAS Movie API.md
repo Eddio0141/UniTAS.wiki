@@ -63,3 +63,7 @@ Releases a key
 - key
   - The key to release
   - A string of the key name which is the enum from [here](https://docs.unity3d.com/ScriptReference/KeyCode.html)
+
+
+### `clear()`
+Clears all keys that are currently held down
