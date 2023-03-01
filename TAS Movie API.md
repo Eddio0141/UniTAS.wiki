@@ -48,6 +48,9 @@ Contains methods used to register / unregister a concurrent method
 
 ### `register(method, post_update, arg0, arg1, arg2, ...) -> register_uid`
 Registers a method to concurrently run along with the main script coroutine
+
+This will also run the method for the current frame if the `post_update` flag is set to false
+
 - method
   - The method to be ran
 - post_update - **DEFAULT = false**
