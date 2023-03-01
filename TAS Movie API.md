@@ -1,12 +1,9 @@
 API for the extra functionality availiable in the TAS movie scripts
 
 # Movie config
-All movie config options are in the `CONFIG` table
+All movie config options are in the `MOVIE_CONFIG` table
 
-## Config
-The config table contains all the config options for the movie
-
-Accessed like so `CONFIG.fps`
+Accessed like so `MOVIE_CONFIG.fps`
 
 ### `fps`
 The FPS of the movie, this is used to calculate the frametime
