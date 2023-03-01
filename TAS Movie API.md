@@ -1,4 +1,19 @@
-API for the extra methods availiable in the TAS movie scripts
+API for the extra functionality availiable in the TAS movie scripts
+
+# Movie config
+All movie config options are in the `config` table
+
+## Config
+The config table contains all the config options for the movie
+
+### `fps`
+The FPS of the movie, this is used to calculate the frametime
+
+### `frametime`
+The frametime of the movie, this is applied to the first frame of the movie
+
+### `start_time`
+The [DateTime](https://learn.microsoft.com/en-us/dotnet/api/system.datetime?view=net-7.0) to start the movie at
 
 # Invoking
 If the method is contained in a category, the method exists in that namespace
