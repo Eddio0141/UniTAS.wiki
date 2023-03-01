@@ -1,10 +1,12 @@
 API for the extra functionality availiable in the TAS movie scripts
 
 # Movie config
-All movie config options are in the `config` table
+All movie config options are in the `CONFIG` table
 
 ## Config
 The config table contains all the config options for the movie
+
+Accessed like so `CONFIG.fps`
 
 ### `fps`
 The FPS of the movie, this is used to calculate the frametime
@@ -13,7 +15,12 @@ The FPS of the movie, this is used to calculate the frametime
 The frametime of the movie, this is applied to the first frame of the movie
 
 ### `start_time`
-The [DateTime](https://learn.microsoft.com/en-us/dotnet/api/system.datetime?view=net-7.0) to start the movie at
+The [DateTime](https://learn.microsoft.com/en-us/dotnet/api/system.datetime?view=net-7.0) to start the movie at in a string format
+
+### `is_global_scope`
+- Enabling this will unwrap the main script coroutine into the global scope
+  - Make sure to return a coroutine function from the main script, which will be used as the main script coroutine
+- Default is false
 
 # Invoking
 If the method is contained in a category, the method exists in that namespace
