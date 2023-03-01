@@ -56,6 +56,100 @@ The first frame is ran **BEFORE** the `adv()` call, and the second frame is ran 
 
 If you want to check out what other methods are available, you can check out the [TAS Movie API](TAS%20Movie%20API.md#invoking) page
 
+# A TAS with concurrent method
+Now let's make a TAS that will hold space if the fps goes below 30, and release space if the fps goes above 30
+
+```lua
+MOVIE_CONFIG = {
+    fps = 60
+}
+
+function concurrent_method()
+    if env.fps < 30 then
+        key.hold("Space")
+    else
+        key.release("Space")
+    end
+end
+
+concurrent.register(concurrent_method)
+
+adv(30)
+env.fps = 10
+adv(30)
+```
+
+Let's break this down
+
+```lua
+function concurrent_method()
+    if env.fps < 30 then
+        key.hold("Space")
+    else
+        key.release("Space")
+    end
+end
+```
+
+This is the concurrent method, and it will be ran concurrently with the main script coroutine
+
+This itself wouldn't do anything, so we need to register it
+
+---
+
+```lua
+concurrent.register(concurrent_method)
+```
+
+This will register the concurrent method, and it will be ran before the main `adv()` call
+
+You can think of the script running like this
+
+```lua
+concurrent_method()
+adv()
+concurrent_method()
+adv()
+```
+
+By default, registering a method will immidiately run it on that line
+
+---
+
+```lua
+adv(30)
+env.fps = 10
+adv(30)
+```
+
+Here we're frame advancing 30 frames, and setting the fps to 10, and frame advancing 30 frames again
+
+This makes it so the concurrent method will hold space at the second `adv()` call
+
+---
+
+Purpose of the concurrent method is to automate inputs in the background of the TAS
+
+As a real world example, you can have a concurrent method that will press the jump button if the player lands on the ground, making it so the player will jump automatically
+
+---
+
+You can also register a method that will run after the main `adv()` call
+
+```lua
+concurrent.register(concurrent_method, true)
+```
+
+You can think of the script running like this
+
+```lua
+adv()
+concurrent_method()
+adv()
+concurrent_method()
+```
+
+Unlike the default behavior, registering a method with the second argument being `true` will not immidiately run it on that line
 
 # Advanced stuff
 // TODO write about the scope of the program and how to disable it
