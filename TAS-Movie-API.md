@@ -1,5 +1,8 @@
 API for the extra functionality availiable in the TAS movie scripts
 
+# IMPORTANT NOTE
+Currently, the latest release uses `adv()`, but in the latest build, `frame_advance()` is used for frame advancing, please be aware of this
+
 # Movie config
 - All movie config options are in the `MOVIE_CONFIG` table
 - Accessed like so `MOVIE_CONFIG.fps`
