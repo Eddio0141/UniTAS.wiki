@@ -36,7 +36,10 @@ If the method is contained in a category, the method exists in that namespace
 # Aliases
 All aliases to something, usually alias method for another method, or provides convenience
 
-### `frame_advance(count)`
+### `frame_advance(count)` - LATEST BUILD
+Alias for `coroutine.yield()`
+
+### `adv(count)` - RELEASE 0.2.0
 Alias for `coroutine.yield()`
 
 - count - **OPTIONAL**
@@ -179,3 +182,13 @@ NOTE: Setting this will apply the change on the next frame (so after the frame_a
 The current frametime of the game, you can read / write to this
 
 NOTE: Setting this will apply the change on the next frame (so after the frame_advance call on the main coroutine)
+
+## Movie - LATEST BUILD
+Used to control movie playback
+
+### `playback_speed`
+The current playback speed of the movie, you can read / write to this
+
+Setting this to 0 will run the game as fast as possible\
+Setting this to 1 will run the game at 1x speed\
+Setting this to 0.5 will run the game at 0.5x speed, etc
