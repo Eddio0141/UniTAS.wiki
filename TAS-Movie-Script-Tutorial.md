@@ -103,6 +103,8 @@ concurrent.register(concurrent_method)
 
 This will register the concurrent method, and it will be ran before the main `adv()` call
 
+Registering the method will run it over and over again every `env()` call, unless manually stopped or the script is stopped
+
 By default, registering a method will immidiately run it on that line, but you can change the behaviour by passing a second argument
 
 ---
