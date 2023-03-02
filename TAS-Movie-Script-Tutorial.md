@@ -135,6 +135,16 @@ concurrent.register(concurrent_method, true)
 
 Unlike the default behavior, registering a method with the second argument being `true` will not immidiately run it on that line
 
+---
+
+What if you want the concurrent method to run only once?
+
+In that case, you can use `concurrent.register_once`, which has the same arguments as before
+
+```lua
+concurrent.register_once(concurrent_method)
+```
+
 # Advanced stuff
 ## Main scope
 The main scope is a coroutine in disguise, where the `adv()` call is the `coroutine.yield()` call, and normally you can't yield if its not in a coroutine
