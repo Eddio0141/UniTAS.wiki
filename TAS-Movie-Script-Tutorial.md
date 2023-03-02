@@ -103,16 +103,7 @@ concurrent.register(concurrent_method)
 
 This will register the concurrent method, and it will be ran before the main `adv()` call
 
-You can think of the script running like this
-
-```lua
-concurrent_method()
-adv()
-concurrent_method()
-adv()
-```
-
-By default, registering a method will immidiately run it on that line
+By default, registering a method will immidiately run it on that line, but you can change the behaviour by passing a second argument
 
 ---
 
@@ -122,7 +113,7 @@ env.fps = 10
 adv(30)
 ```
 
-Here we're frame advancing 30 frames, and setting the fps to 10, and frame advancing 30 frames again
+To finish off our code, here we're frame advancing 30 frames, and setting the fps to 10, and frame advancing 30 frames again
 
 This makes it so the concurrent method will hold space at the second `adv()` call
 
@@ -142,21 +133,13 @@ You can also register a method that will run after the main `adv()` call
 concurrent.register(concurrent_method, true)
 ```
 
-You can think of the script running like this
-
-```lua
-adv()
-concurrent_method()
-adv()
-concurrent_method()
-```
-
 Unlike the default behavior, registering a method with the second argument being `true` will not immidiately run it on that line
 
 # Advanced stuff
-The main script is a coroutine in disguise, where the `adv()` call is the `coroutine.yield()` call, and normally you can't yield if its not in a coroutine
+## Main scope
+The main scope is a coroutine in disguise, where the `adv()` call is the `coroutine.yield()` call, and normally you can't yield if its not in a coroutine
 
-However the main script is secretly wrapped in a method as a coroutine like this
+However the main scope is secretly wrapped in a method as a coroutine like this
 
 ```lua
 -- main script
@@ -196,4 +179,39 @@ return function()
     key.release("Space")
     adv()
 end
+```
+
+## Concurrent methods
+Concurrent methods are also coroutines, and you can yield in them
+
+If you have a method like so registered as a concurrent method on pre-advancing
+
+```lua
+function concurrent_method() end
+```
+
+You can think of the script running like this
+
+```lua
+concurrent_method()
+adv()
+concurrent_method()
+adv()
+```
+
+However if you have a method like so registered as a concurrent method on post-advancing
+
+```lua
+function concurrent_method() end
+
+concurrent.register(concurrent_method, true)
+```
+
+You can think of the script running like this
+
+```lua
+adv()
+concurrent_method()
+adv()
+concurrent_method()
 ```
