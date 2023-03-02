@@ -11,9 +11,9 @@ MOVIE_CONFIG = {
 
 for i = 1, 30 * 3 do
     key.hold("Space")
-    adv()
+    frame_advance()
     key.release("Space")
-    adv()
+    frame_advance()
 end
 ```
 
@@ -25,7 +25,7 @@ MOVIE_CONFIG = {
 }
 ```
 
-This is the configuration for the movie, and it's required to be defined before the first `adv` call
+This is the configuration for the movie, and it's required to be defined before the first `frame_advance` call
 
 You can check out what's possible to configure in the [TAS Movie API](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#movie-config) page
 
@@ -33,14 +33,14 @@ You can check out what's possible to configure in the [TAS Movie API](https://gi
 
 ```lua
 key.hold("Space")
-adv()
+frame_advance()
 key.release("Space")
-adv()
+frame_advance()
 ```
 
 This is the main part of the script, and in this case, `key.hold` and `key.release` are the methods that are used to hold and release a keyboard key
 
-and `adv` is the method that is used to advance the frame in the movie
+and `frame_advance` is the method that is used to advance the frame in the movie
 
 ---
 
@@ -48,11 +48,11 @@ If your script looks like this
 
 ```lua
 -- first frame
-adv()
+frame_advance()
 -- second frame
 ```
 
-The first frame is ran **BEFORE** the `adv()` call, and the second frame is ran **AFTER** the `adv()` call, in total, the script will run for 2 frames
+The first frame is ran **BEFORE** the `frame_advance()` call, and the second frame is ran **AFTER** the `frame_advance()` call, in total, the script will run for 2 frames
 
 If you want to check out what other methods are available, you can check out the [TAS Movie API](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#invoking) page
 
@@ -74,9 +74,9 @@ end
 
 concurrent.register(concurrent_method)
 
-adv(30)
+frame_advance(30)
 env.fps = 10
-adv(30)
+frame_advance(30)
 ```
 
 Let's break this down
@@ -101,7 +101,7 @@ This itself wouldn't do anything, so we need to register it
 concurrent.register(concurrent_method)
 ```
 
-This will register the concurrent method, and it will be ran before the main `adv()` call
+This will register the concurrent method, and it will be ran before the main `frame_advance()` call
 
 Registering the method will run it over and over again every `env()` call, unless manually stopped or the script is stopped
 
@@ -110,14 +110,14 @@ By default, registering a method will immidiately run it on that line, but you c
 ---
 
 ```lua
-adv(30)
+frame_advance(30)
 env.fps = 10
-adv(30)
+frame_advance(30)
 ```
 
 To finish off our code, here we're frame advancing 30 frames, and setting the fps to 10, and frame advancing 30 frames again
 
-This makes it so the concurrent method will hold space at the second `adv()` call
+This makes it so the concurrent method will hold space at the second `frame_advance()` call
 
 A concurrent method will run indefinitely every `env()`, unless manually stopped or the script is stopped
 
@@ -129,7 +129,7 @@ As a real world example, you can have a concurrent method that will press the ju
 
 ---
 
-You can also register a method that will run after the main `adv()` call
+You can also register a method that will run after the main `frame_advance()` call
 
 ```lua
 concurrent.register(concurrent_method, true)
@@ -149,16 +149,16 @@ concurrent.register_once(concurrent_method)
 
 # Advanced stuff
 ## Main scope
-The main scope is a coroutine in disguise, where the `adv()` call is the `coroutine.yield()` call, and normally you can't yield if its not in a coroutine
+The main scope is a coroutine in disguise, where the `frame_advance()` call is the `coroutine.yield()` call, and normally you can't yield if its not in a coroutine
 
 However the main scope is secretly wrapped in a method as a coroutine like this
 
 ```lua
 -- main script
 key.hold("Space")
-adv()
+frame_advance()
 key.release("Space")
-adv()
+frame_advance()
 ```
 
 Into this
@@ -167,9 +167,9 @@ Into this
 return function()
     -- main script
     key.hold("Space")
-    adv()
+    frame_advance()
     key.release("Space")
-    adv()
+    frame_advance()
 end
 ```
 
@@ -187,9 +187,9 @@ This will make the main script not wrapped in a coroutine, and you must instead 
 return function()
     -- main script
     key.hold("Space")
-    adv()
+    frame_advance()
     key.release("Space")
-    adv()
+    frame_advance()
 end
 ```
 
@@ -206,9 +206,9 @@ You can think of the script running like this
 
 ```lua
 concurrent_method()
-adv()
+frame_advance()
 concurrent_method()
-adv()
+frame_advance()
 ```
 
 However if you have a method like so registered as a concurrent method on post-advancing
@@ -222,8 +222,8 @@ concurrent.register(concurrent_method, true)
 You can think of the script running like this
 
 ```lua
-adv()
+frame_advance()
 concurrent_method()
-adv()
+frame_advance()
 concurrent_method()
 ```

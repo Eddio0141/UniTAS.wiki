@@ -3,7 +3,7 @@ API for the extra functionality availiable in the TAS movie scripts
 # Movie config
 - All movie config options are in the `MOVIE_CONFIG` table
 - Accessed like so `MOVIE_CONFIG.fps`
-- All options **MUST** be defined in the first frame of the movie (so before the first `adv` call)
+- All options **MUST** be defined in the first frame of the movie (so before the first `frame_advance` call)
 - Make sure if the `is_global_scope` option is enabled, the options are defined in the global scope and not in the main script coroutine
 
 ### `fps`
@@ -33,7 +33,7 @@ If the method is contained in a category, the method exists in that namespace
 # Aliases
 All aliases to something, usually alias method for another method, or provides convenience
 
-### `adv(count)`
+### `frame_advance(count)`
 Alias for `coroutine.yield()`
 
 - count - **OPTIONAL**
@@ -170,9 +170,9 @@ Game environment, used for changing the game environment
 ### `fps`
 The current FPS of the game, you can read / write to this
 
-NOTE: Setting this will apply the change on the next frame (so after the adv call on the main coroutine)
+NOTE: Setting this will apply the change on the next frame (so after the frame_advance call on the main coroutine)
 
 ### `frametime`
 The current frametime of the game, you can read / write to this
 
-NOTE: Setting this will apply the change on the next frame (so after the adv call on the main coroutine)
+NOTE: Setting this will apply the change on the next frame (so after the frame_advance call on the main coroutine)
