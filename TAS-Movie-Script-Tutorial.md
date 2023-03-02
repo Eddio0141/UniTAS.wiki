@@ -44,7 +44,7 @@ and `adv` is the method that is used to advance the frame in the movie
 
 ---
 
-If you script looks like this
+If your script looks like this
 
 ```lua
 -- first frame
