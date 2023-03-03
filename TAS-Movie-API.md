@@ -184,7 +184,7 @@ NOTE: Setting this will apply the change on the next frame (so after the frame_a
 Used to control movie playback
 
 ### `playback_speed(speed_multiplier)`
-The current playback speed of the movie, you can read / write to this
+Sets the current playback speed of the movie
 
 - speed_multiplier
   - The speed multiplier to set the playback speed to
