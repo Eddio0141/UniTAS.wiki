@@ -1,7 +1,7 @@
 API for the extra functionality availiable in the TAS movie scripts
 
 # IMPORTANT NOTE
-Currently, the latest release uses `adv()`, but in the latest build, `frame_advance()` is used for frame advancing, please be aware of this
+Currently, the latest release uses `adv()`, but in the latest build, `movie.frame_advance()` is used for frame advancing, please be aware of this
 
 # Movie config
 - All movie config options are in the `MOVIE_CONFIG` table
@@ -35,9 +35,6 @@ If the method is contained in a category, the method exists in that namespace
 
 # Aliases
 All aliases to something, usually alias method for another method, or provides convenience
-
-### `frame_advance(count)` - LATEST BUILD
-Alias for `coroutine.yield()`
 
 ### `adv(count)` - RELEASE 0.2.0
 Alias for `coroutine.yield()`
@@ -186,9 +183,19 @@ NOTE: Setting this will apply the change on the next frame (so after the frame_a
 ## Movie - LATEST BUILD
 Used to control movie playback
 
-### `playback_speed`
+### `playback_speed(speed_multiplier)`
 The current playback speed of the movie, you can read / write to this
 
-Setting this to 0 will run the game as fast as possible\
-Setting this to 1 will run the game at 1x speed\
-Setting this to 0.5 will run the game at 0.5x speed, etc
+- speed_multiplier
+  - The speed multiplier to set the playback speed to
+    - Setting this to 0 will run the game as fast as possible\
+    - Setting this to 1 will run the game at 1x speed\
+    - Setting this to 0.5 will run the game at 0.5x speed, etc
+
+### `frame_advance(count)`
+Alias for `coroutine.yield()`
+
+- count - **OPTIONAL**
+  - The number of times to yield (or advance the frame in the movie)
+  - If passing nothing or nil, it will yield once
+  - It WILL fail with an error if you pass any type other than a number or nil
