@@ -144,13 +144,19 @@ Moves the mouse to a position relative to the current position
 ## Controller
 Used for manipulating the controller
 
+### :warning: **NOTE**: Because I want to support multiple controllers, the API for this section is not final, and will be changed in the future along with better legacy input system support for unity
+
 ### `hold(button)`
+#### :warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
+
 Holds a controller button down
 
 - button
   - The button name in string to be held down
 
 ### `release(button)`
+#### :warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
+
 Releases a controller button
 
 - button
@@ -160,6 +166,8 @@ Releases a controller button
 Clears all buttons that are currently held down
 
 ### `axis(axis, value)`
+#### :warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
+
 Sets the value of an axis
 
 - axis
