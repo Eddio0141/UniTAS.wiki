@@ -1,12 +1,9 @@
 API for the extra functionality availiable in the TAS movie scripts
 
-# IMPORTANT NOTE
-Currently, the latest release uses `adv()`, but in the latest build, `movie.frame_advance()` is used for frame advancing, please be aware of this
-
 # Movie config
 - All movie config options are in the `MOVIE_CONFIG` table
 - Accessed like so `MOVIE_CONFIG.fps`
-- All options **MUST** be defined in the first frame of the movie (so before the first `frame_advance` call)
+- All options **MUST** be defined in the first frame of the movie (so before the first `movie.frame_advance` call)
 - Make sure if the `is_global_scope` option is enabled, the options are defined in the global scope and not in the main script coroutine
 
 ### `fps`
@@ -20,7 +17,7 @@ The frametime of the movie, this is applied to the first frame of the movie
 - Using a value will set the time by ticks
 
 ### `is_global_scope`
-- Enabling this will unwrap the main script coroutine into the global scope
+- Enabling this will unwrap the main script coroutine into the global scope, basically letting you use the lua script in its raw form
   - Make sure to return a coroutine function from the main script, which will be used as the main script coroutine
 - Default is false
 
@@ -36,8 +33,10 @@ If the method is contained in a category, the method exists in that namespace
 # Aliases
 All aliases to something, usually alias method for another method, or provides convenience
 
-### `adv(count)` - RELEASE 0.2.0
+### `adv(count)`
 Alias for `coroutine.yield()`
+
+:warning: **THIS WILL BE MOVED TO movie.frame_advance IN THE FUTURE RELEASE**
 
 - count - **OPTIONAL**
   - The number of times to yield (or advance the frame in the movie)
