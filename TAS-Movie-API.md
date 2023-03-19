@@ -206,3 +206,20 @@ Alias for `coroutine.yield()`
   - The number of times to yield (or advance the frame in the movie)
   - If passing nothing or nil, it will yield once
   - It WILL fail with an error if you pass any type other than a number or nil
+
+### `start_capture(args)`
+Starts capturing the movie
+
+- args - **OPTIONAL**
+  - A table of arguments to pass to the capture, using lua's named arguments
+  - If not passed, it will use the default arguments
+  - If passed, it will use the arguments passed in
+  - Table args
+    - fps - **DEFAULT = 60**
+      - The FPS to capture the movie at
+    - width - **DEFAULT = 1920**
+      - The width of the rendered movie
+    - height - **DEFAULT = 1080**
+      - The height of the rendered movie
+    - path - **DEFAULT = output.mp4**
+      - The path to save the movie to
