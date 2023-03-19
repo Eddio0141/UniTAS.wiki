@@ -30,7 +30,7 @@ MOVIE_CONFIG = {
 
 This is the configuration for the movie, and it's required to be defined before the first `movie.frame_advance` call
 
-You can check out what's possible to configure in the [TAS Movie API](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#movie-config) page
+You can check out what's possible to configure in the [Movie config](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#movie-config) page
 
 ---
 
@@ -71,6 +71,40 @@ movie.frame_advance()
 The first frame is ran **BEFORE** the `movie.frame_advance()` call, and the second frame is ran **AFTER** the `movie.frame_advance()` call, in total, the script will run for 2 frames
 
 If you want to check out what other methods are available, you can check out the [TAS Movie API](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API#invoking) page
+
+# Rendering a TAS as a video
+Before we continue, let's render our TAS as a video
+
+To render a TAS, you need to have ffmpeg installed, and you need to add it to your PATH or place the ffmpeg executable in the same folder as the game executable
+
+Now, to render a TAS, you can call `movie.capture_start()` and `movie.capture_stop()` to start and stop the capture
+
+```lua
+MOVIE_CONFIG = {
+    fps = 60
+}
+
+movie.capture_start()
+-- your TAS here
+movie.capture_stop()
+```
+
+This will render the TAS as a video, and the output video by default is placed in the game folder
+
+---
+
+You can also configure the render settings by using named arguments
+
+```lua
+movie.capture_start{
+    fps = 60,
+    width = 1920,
+    height = 1080,
+    path = "hl3 full TAS.mp4"
+}
+```
+
+You can check out what's possible to configure in the API page
 
 # A TAS with concurrent method
 Now let's make a TAS that will hold space if the fps goes below 30, and release space if the fps goes above 30
