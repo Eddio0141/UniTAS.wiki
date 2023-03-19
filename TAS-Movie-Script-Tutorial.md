@@ -77,7 +77,7 @@ Before we continue, let's render our TAS as a video
 
 To render a TAS, you need to have ffmpeg installed, and you need to add it to your PATH or place the ffmpeg executable in the same folder as the game executable
 
-Now, to render a TAS, you can call `movie.start_capture()` and `movie.capture_stop()` to start and stop the capture
+Now, to render a TAS, you can call `movie.start_capture()` and `movie.stop_capture()` to start and stop the capture
 
 ```lua
 MOVIE_CONFIG = {
@@ -86,12 +86,12 @@ MOVIE_CONFIG = {
 
 movie.start_capture()
 -- your TAS here
-movie.capture_stop()
+movie.stop_capture()
 ```
 
 This will render the TAS as a video, and the output video by default is placed in the game folder
 
-You don't need to call `movie.capture_stop()` if you want to stop the capture at the end of the script like this
+You don't need to call `movie.stop_capture()` if you want to stop the capture at the end of the script like this
 
 ```lua
 MOVIE_CONFIG = {
