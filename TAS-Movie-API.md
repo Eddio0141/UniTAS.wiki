@@ -208,7 +208,8 @@ Alias for `coroutine.yield()`
   - It WILL fail with an error if you pass any type other than a number or nil
 
 ### `start_capture(args)`
-Starts capturing the movie
+Starts capturing the movie\
+You don't need to call `stop_capture()` at the end of the script, it will automatically stop the capture when the script ends
 
 - args - **OPTIONAL**
   - A table of arguments to pass to the capture, using lua's named arguments
@@ -223,3 +224,6 @@ Starts capturing the movie
       - The height of the rendered movie
     - path - **DEFAULT = output.mp4**
       - The path to save the movie to
+
+### `stop_capture()`
+Stops capturing the movie
