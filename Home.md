@@ -9,6 +9,3 @@ Make sure to check out the pages on the right
 # Useful links for TASing
 - [Tutorial on how to make a TAS script](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-Script-Tutorial)
 - [What's available in the TAS movie scripts](https://github.com/Eddio0141/UniTAS/wiki/TAS-Movie-API)
-
-# How UniTAS work
-- [Implementation notes](https://github.com/Eddio0141/UniTAS/wiki/UniTAS-implementation)
