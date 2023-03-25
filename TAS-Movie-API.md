@@ -9,7 +9,7 @@ API for the extra functionality availiable in the TAS movie scripts
 ### `fps`
 The FPS of the movie, this is used to calculate the frametime
 
-### `frametime` or `ft`
+### `frametime`
 The frametime of the movie, this is applied to the first frame of the movie
 
 ### `start_time`
@@ -20,6 +20,10 @@ The frametime of the movie, this is applied to the first frame of the movie
 - Enabling this will unwrap the main script coroutine into the global scope, basically letting you use the lua script in its raw form
   - Make sure to return a coroutine function from the main script, which will be used as the main script coroutine
 - Default is false
+
+### `seed` - LATEST BUILD
+- The seed to use for the random number generator on soft restart
+- Default is 0
 
 # Invoking
 If the method is contained in a category, the method exists in that namespace
