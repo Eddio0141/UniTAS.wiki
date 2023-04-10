@@ -21,7 +21,7 @@ The frametime of the movie, this is applied to the first frame of the movie
   - Make sure to return a coroutine function from the main script, which will be used as the main script coroutine
 - Default is false
 
-### `seed` - LATEST BUILD
+### `seed`
 - The seed to use for the random number generator on soft restart
 - Default is 0
 
@@ -191,7 +191,7 @@ The current frametime of the game, you can read / write to this
 
 NOTE: Setting this will apply the change on the next frame (so after the frame_advance call on the main coroutine)
 
-## Movie - LATEST BUILD
+## Movie
 Used to control movie playback
 
 ### `playback_speed(speed_multiplier)`

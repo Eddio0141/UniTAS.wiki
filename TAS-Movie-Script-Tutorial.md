@@ -1,6 +1,3 @@
-# IMPORTANT NOTE
-Currently, the latest release uses `adv()`, but in the latest build, `movie.frame_advance()` is used for frame advancing, please be aware of this
-
 # Prelude
 The movie scripts accepted for UniTAS are lua 5.2 scripts, and this tutorial won't cover how lua works, but it should be simple to understand how it works with other tutorials on lua
 
