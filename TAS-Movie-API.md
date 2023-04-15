@@ -33,20 +33,6 @@ If the method is contained in a category, the method exists in that namespace
   - You invoke it by doing `concurrent.register`
   - You can also do `concurrent:register` as lua allows that
 
-
-# Aliases
-All aliases to something, usually alias method for another method, or provides convenience
-
-### `adv(count)`
-Alias for `coroutine.yield()`
-
-:warning: **THIS WILL BE MOVED TO movie.frame_advance IN THE FUTURE RELEASE**
-
-- count - **OPTIONAL**
-  - The number of times to yield (or advance the frame in the movie)
-  - If passing nothing or nil, it will yield once
-  - It WILL fail with an error if you pass any type other than a number or nil
-
 # Extra methods
 
 ## Concurrent
