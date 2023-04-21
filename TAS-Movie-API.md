@@ -130,6 +130,14 @@ Moves the mouse to a position relative to the current position
 - y
   - The y offset to move to
 
+### `set_scroll(x, y)` - LATEST MAIN BRANCH ONLY
+Sets the scroll speed
+
+- x
+  - The x scroll speed
+- y
+  - The y scroll speed
+
 ## Controller
 Used for manipulating the controller
 
