@@ -25,6 +25,14 @@ The frametime of the movie, this is applied to the first frame of the movie
 - The seed to use for the random number generator on soft restart
 - Default is 0
 
+### `update_type` - LATEST MAIN BRANCH ONLY
+- The type of update to use on frame advance, it is case insensitive
+  - Default is "Both"
+  - Types
+    - Update - Updates before `MonoBehaviour.Update`
+    - FixedUpdate - Updates before `MonoBehaviour.FixedUpdate`
+    - Both - Both of the above
+
 # Invoking
 If the method is contained in a category, the method exists in that namespace
 
@@ -184,6 +192,16 @@ NOTE: Setting this will apply the change on the next frame (so after the frame_a
 The current frametime of the game, you can read / write to this
 
 NOTE: Setting this will apply the change on the next frame (so after the frame_advance call on the main coroutine)
+
+### `update_type(type)` - LATEST MAIN BRANCH ONLY
+Sets the update type of the game
+
+- type
+  - The update type to set the game to
+  - Types
+    - Update - Updates before `MonoBehaviour.Update`
+    - FixedUpdate - Updates before `MonoBehaviour.FixedUpdate`
+    - Both - Both of the above
 
 ## Movie
 Used to control movie playback
