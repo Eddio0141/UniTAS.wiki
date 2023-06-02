@@ -1,6 +1,6 @@
 API for the extra functionality availiable in the TAS movie scripts
 
-# Movie config
+# `MOVIE_CONFIG`
 - All movie config options are in the `MOVIE_CONFIG` table
 - Accessed like so `MOVIE_CONFIG.fps`
 - All options **MUST** be defined in the first frame of the movie (so before the first `movie.frame_advance` call)
@@ -27,23 +27,13 @@ The frametime of the movie, this is applied to the first frame of the movie
 
 ### `update_type` - LATEST MAIN BRANCH ONLY
 - The type of update to use on frame advance, it is case insensitive
-  - Default is "Both"
+  - Default is "Update"
   - Types
-    - Update - Updates before `MonoBehaviour.Update`
-    - FixedUpdate - Updates before `MonoBehaviour.FixedUpdate`
+    - Update - Updates before frame update either `MonoBehaviour.Update` or input system update
+    - FixedUpdate - Updates before fixed update either `MonoBehaviour.FixedUpdate` or input update
     - Both - Both of the above
 
-# Invoking
-If the method is contained in a category, the method exists in that namespace
-
-## Example
-- Category is in `concurrent` and the method you want is `register`
-  - You invoke it by doing `concurrent.register`
-  - You can also do `concurrent:register` as lua allows that
-
-# Extra methods
-
-## Concurrent
+# `concurrent`
 Contains methods used to register / unregister a concurrent method
 
 ### `register(method, post_update, arg0, arg1, arg2, ...) -> register_uid`
@@ -76,7 +66,7 @@ NOTE: If the `pre_update` flag is set for a method, it will run for that frame i
 - register_uid
   - The unique identifier object that was returned from `register`
 
-## Key
+# `key`
 Used for manipulating the keyboard
 
 ### `hold(key)`
@@ -98,7 +88,7 @@ Releases a key
 ### `clear()`
 Clears all keys that are currently held down
 
-## Mouse
+# `mouse`
 Used for manipulating the mouse
 
 ### `left(hold)`
@@ -146,13 +136,13 @@ Sets the scroll speed
 - y
   - The y scroll speed
 
-## Controller
+# `controller`
+:warning: **NOTE**: Because I want to support multiple controllers, the API for this section is not final, and will be changed in the future along with better legacy input system support for unity
+
 Used for manipulating the controller
 
-### :warning: **NOTE**: Because I want to support multiple controllers, the API for this section is not final, and will be changed in the future along with better legacy input system support for unity
-
 ### `hold(button)`
-#### :warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
+:warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
 
 Holds a controller button down
 
@@ -160,7 +150,7 @@ Holds a controller button down
   - The button name in string to be held down
 
 ### `release(button)`
-#### :warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
+:warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
 
 Releases a controller button
 
@@ -171,7 +161,7 @@ Releases a controller button
 Clears all buttons that are currently held down
 
 ### `axis(axis, value)`
-#### :warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
+:warning: **NOTE**: This will be eventually replaced after better legacy input system support for unity
 
 Sets the value of an axis
 
@@ -180,7 +170,7 @@ Sets the value of an axis
 - value
   - The value to set the axis to
 
-## Env
+# `env`
 Game environment, used for changing the game environment
 
 ### `fps`
@@ -203,7 +193,7 @@ Sets the update type of the game
     - FixedUpdate - Updates before `MonoBehaviour.FixedUpdate`
     - Both - Both of the above
 
-## Movie
+# `movie`
 Used to control movie playback
 
 ### `playback_speed(speed_multiplier)`
