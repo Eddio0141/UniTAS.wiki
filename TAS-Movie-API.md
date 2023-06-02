@@ -6,28 +6,25 @@ API for the extra functionality availiable in the TAS movie scripts
 - All options **MUST** be defined in the first frame of the movie (so before the first `movie.frame_advance` call)
 - Make sure if the `is_global_scope` option is enabled, the options are defined in the global scope and not in the main script coroutine
 
-### `fps`
+### `fps` - **DEFAULT = 100**
 The FPS of the movie, this is used to calculate the frametime
 
-### `frametime`
+### `frametime` - **DEFAULT = 100**
 The frametime of the movie, this is applied to the first frame of the movie
 
-### `start_time`
+### `start_time` - **DEFAULT = year 0001, jan 1st**
 - Using a string to set this will use the [invariant DateTime format](https://learn.microsoft.com/en-us/dotnet/standard/base-types/standard-date-and-time-format-strings) to start the movie in that system time
 - Using a value will set the time by ticks
 
-### `is_global_scope`
+### `is_global_scope` - **DEFAULT = false**
 - Enabling this will unwrap the main script coroutine into the global scope, basically letting you use the lua script in its raw form
   - Make sure to return a coroutine function from the main script, which will be used as the main script coroutine
-- Default is false
 
-### `seed`
+### `seed` - **DEFAULT = 0**
 - The seed to use for the random number generator on soft restart
-- Default is 0
 
-### `update_type` - LATEST MAIN BRANCH ONLY
+### `update_type` - LATEST MAIN BRANCH ONLY, **DEFAULT = Update**
 - The type of update to use on frame advance, it is case insensitive
-  - Default is "Update"
   - Types
     - Update - Updates before frame update either `MonoBehaviour.Update` or input system update
     - FixedUpdate - Updates before fixed update either `MonoBehaviour.FixedUpdate` or input update
