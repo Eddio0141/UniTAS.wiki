@@ -9,7 +9,7 @@ API for the extra functionality availiable in the TAS movie scripts
 ### `fps` - **DEFAULT = 100**
 The FPS of the movie, this is used to calculate the frametime
 
-### `frametime` - **DEFAULT = 100**
+### `frametime` - **DEFAULT = 0.01**
 The frametime of the movie, this is applied to the first frame of the movie
 
 ### `start_time` - **DEFAULT = year 0001, jan 1st**
