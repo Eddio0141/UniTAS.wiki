@@ -23,7 +23,7 @@ The frametime of the movie, this is applied to the first frame of the movie
 ### `seed` - **DEFAULT = 0**
 - The seed to use for the random number generator on soft restart
 
-### `update_type` - LATEST MAIN BRANCH ONLY, **DEFAULT = Update**
+### `update_type` - **DEFAULT = Update**
 - The type of update to use on frame advance, it is case insensitive
   - Types
     - Update - Updates before frame update either `MonoBehaviour.Update` or input system update
@@ -125,7 +125,7 @@ Moves the mouse to a position relative to the current position
 - y
   - The y offset to move to
 
-### `set_scroll(x, y)` - LATEST MAIN BRANCH ONLY
+### `set_scroll(x, y)`
 Sets the scroll speed
 
 - x
@@ -180,7 +180,7 @@ The current frametime of the game, you can read / write to this
 
 NOTE: Setting this will apply the change on the next frame (so after the frame_advance call on the main coroutine)
 
-### `update_type(type)` - LATEST MAIN BRANCH ONLY
+### `update_type(type)`
 Sets the update type of the game
 
 - type
