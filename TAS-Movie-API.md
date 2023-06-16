@@ -230,3 +230,13 @@ You don't need to call `stop_capture()` at the end of the script, it will automa
 
 ### `stop_capture()`
 Stops capturing the movie
+
+# `unity` - **ONLY IN LATEST MAIN BRANCH**
+Provides read only access to unity side
+
+### `find_objects_by_type(type_name)`
+Finds unity objects by type
+
+- type_name - **string**
+  - The C# type name of the object to find. It would be ideal to include the namespace
+  - Example: `UnityEngine.GameObject`
