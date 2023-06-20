@@ -240,3 +240,11 @@ Finds unity objects by type
 - type_name - **string**
   - The C# type name of the object to find. It would be ideal to include the namespace
   - Example: `UnityEngine.GameObject`
+
+# `gui` - **ONLY IN LATEST MAIN BRANCH**
+GUI controls for UniTAS
+
+### `show_overlays`
+Shows or hides the UniTAS overlays
+
+**bool**, **read/write**
