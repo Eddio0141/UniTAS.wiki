@@ -1,5 +1,7 @@
 # UniTAS menu isn't loading!
-Means UniTAS isn't loaded
+Make sure you press F1 to open the tool bar
+
+If pressing F1 doesn't work, means UniTAS isn't loading
 
 ## Check the following
 
