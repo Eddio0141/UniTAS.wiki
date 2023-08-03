@@ -30,8 +30,3 @@ In UniTAS.log, search for `[error]`, `[fatal]` and "The following assemblies hav
 ---
 
 If no errors seem to be present, then its probably UniTAS loading too early. In this case you should modify the config `BepInEx/config/BepInEx.cfg` and modify `[Preloader.Entrypoint]` to be targetting some different method. If you don't know what to change it to, [this BepInEx guide](https://docs.bepinex.dev/articles/user_guide/troubleshooting.html#unity-2017-and-newer) should help you target the correct method
-
-# On wine, can't see any text!
-Should be able to be fixed by installing `corefonts` with winetricks
-
-If you're on a default wine prefix, you can run `winetricks corefonts` to install it
