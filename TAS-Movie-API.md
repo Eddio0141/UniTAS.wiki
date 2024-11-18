@@ -156,7 +156,7 @@ Registers a function to run along with the main script, but will only run once\
 Same arguments and returning value as [`register()`](#registerfunction-post_update-arg0-arg1-arg2----register_uid)
 
 ### `concurrent.unregister(register_uid)`
-Unregisters a concurrently running function\
+Unregisters a concurrently running function
 
 **Args**
 - `register_uid`
