@@ -376,6 +376,17 @@ movie.frame_advance(100)
 movie.frame_advance()
 ```
 
+### `movie.no_refresh(enable)`
+Enables no-refresh by disabling rendering
+
+Note
+- Results vary on if the game speeds up or not for your PC
+- Has (some) safety to prevent game behaviour from changing, meaning no_refresh does nothing if safety is enabled
+
+**Args**
+- enable
+  - `true` enables no-refresh and stops game rendering, `false` disables no-refresh and resumes game rendering
+
 ### `movie.start_capture(args)`
 Starts capturing the movie\
 You don't need to call `movie.stop_capture()` at the end of the script, it will automatically stop the capture when the script ends
